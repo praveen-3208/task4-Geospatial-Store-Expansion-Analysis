@@ -1,0 +1,4 @@
+city,customer_count,total_sales,average_sales,total_demand,average_demand,store_count,customers_per_store,store_presence,demand_rank,expansion_priority
+Austin,56,30641.15,547.1633928571429,591.23,10.557678571428571,0,56.0,No Existing Store,2,High Priority
+Seattle,59,25828.1,437.764406779661,457.07,7.746949152542372,0,59.0,No Existing Store,6,Medium Priority
+Denver,53,17124.61,323.1058490566038,284.63,5.370377358490566,0,53.0,No Existing Store,10,Medium Priority

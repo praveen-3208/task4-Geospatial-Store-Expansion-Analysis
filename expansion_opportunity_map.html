@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_fa41704e1372a0804434495d422e743d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_fa41704e1372a0804434495d422e743d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_fa41704e1372a0804434495d422e743d = L.map(
+                "map_fa41704e1372a0804434495d422e743d",
+                {
+                    center: [39.5, -98.35],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_51a08138ea68ec69ea371ec4fb026df1 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_51a08138ea68ec69ea371ec4fb026df1.addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var heat_map_d98a5f75da92510a4c70b1ca4c04271e = L.heatLayer(
+                [[33.60843, -112.0449, 10.68], [47.78892, -122.22122, 4.75], [47.40424, -122.48352, 11.7], [33.79927, -84.12778, 1.38], [39.68161, -105.16281, 11.54], [42.03658, -87.51288, 6.14], [30.38365, -98.0429, 17.56], [33.8966, -84.31084, 11.66], [41.60384, -87.77589, 4.58], [30.66157, -97.77646, 7.96], [40.5846, -74.14347, 4.91], [30.17955, -98.0296, 12.09], [47.59438, -122.44844, 15.85], [47.6436, -122.15613, 2.41], [34.11866, -118.43054, 13.83], [25.88399, -80.31188, 6.38], [40.77838, -73.91424, 9.95], [25.5216, -80.07494, 13.97], [39.65284, -104.99522, 2.38], [39.79474, -105.19219, 5.32], [40.18648, -74.09685, 1.88], [33.34675, -112.29569, 9.48], [33.41832, -111.957, 10.5], [30.60359, -97.79954, 3.52], [30.39968, -97.93968, 7.86], [39.40326, -105.07506, 1.21], [41.78283, -87.62303, 14.8], [30.27983, -97.59184, 3.08], [40.93269, -74.50566, 3.62], [40.82352, -74.03939, 10.98], [33.08265, -96.94495, 11.87], [34.03962, -84.39883, 7.36], [33.45096, -111.99725, 8.38], [25.77428, -80.11459, 4.28], [34.09874, -118.29919, 10.53], [32.46907, -96.87824, 9.9], [32.85835, -97.1545, 3.0], [33.62457, -84.22682, 1.93], [33.7497, -111.95, 2.78], [32.86007, -96.59699, 5.61], [32.83581, -96.85617, 13.93], [34.17291, -111.83215, 13.61], [32.89576, -96.60053, 7.37], [34.05671, -118.22871, 14.01], [40.64215, -73.69865, 13.69], [40.8045, -73.86133, 10.56], [47.77093, -122.26516, 8.47], [47.88963, -121.90469, 4.28], [26.12218, -80.0252, 13.26], [25.76639, -79.92135, 6.68], [25.60001, -80.2595, 9.84], [41.89426, -87.42974, 5.55], [42.30276, -87.83213, 9.89], [25.83799, -80.19191, 4.74], [42.18132, -87.9099, 3.63], [47.53083, -122.59345, 11.02], [33.92448, -118.46124, 2.9], [39.70188, -104.57177, 2.88], [30.01848, -97.93467, 12.07], [30.11799, -97.74517, 2.62], [33.77872, -84.44275, 2.83], [30.38391, -97.5565, 10.89], [33.81894, -111.88131, 8.27], [41.78164, -87.68611, 5.66], [34.16057, -118.32148, 2.89], [47.76248, -122.46591, 3.83], [33.14063, -97.21111, 14.29], [34.24522, -117.82943, 7.06], [32.74291, -96.45003, 14.16], [40.77348, -73.63716, 6.37], [32.82974, -96.51045, 5.61], [33.60832, -112.10342, 6.44], [47.5869, -122.2887, 5.36], [25.91277, -80.22664, 6.88], [41.34921, -87.40581, 13.64], [32.77068, -96.48598, 14.93], [47.42654, -122.76791, 4.44], [34.01738, -84.26423, 4.97], [33.41807, -112.23599, 6.55], [33.66719, -84.63044, 9.08], [33.55957, -84.77758, 4.82], [47.69548, -122.47721, 12.91], [25.63393, -80.37478, 4.09], [40.84761, -74.4881, 11.78], [29.98818, -97.76745, 15.06], [32.71348, -96.92621, 1.95], [33.05354, -96.8277, 8.16], [25.86563, -79.89984, 4.47], [34.36001, -118.48786, 12.01], [33.00609, -96.35009, 2.32], [32.86836, -96.85042, 8.29], [47.87829, -122.35045, 14.44], [25.9276, -80.57726, 12.83], [40.97353, -74.19862, 5.67], [32.86625, -96.93617, 8.58], [32.76764, -96.72063, 5.51], [41.94415, -87.68105, 6.67], [39.72029, -105.06016, 7.06], [34.09974, -84.24574, 10.31], [34.26172, -118.50689, 1.58], [41.8202, -87.44035, 12.78], [47.60608, -122.58136, 4.78], [32.74688, -96.57177, 11.23], [33.6881, -84.76819, 12.77], [47.80732, -122.29624, 1.99], [33.89647, -84.22239, 5.74], [32.60581, -96.74904, 5.61], [33.74882, -84.30733, 7.61], [41.89216, -87.55558, 2.04], [34.17674, -118.28152, 3.56], [39.64278, -104.9737, 6.22], [30.28285, -97.86053, 13.92], [33.47078, -112.1878, 8.69], [29.8817, -97.9403, 17.05], [33.05209, -96.65921, 3.07], [30.42963, -97.95887, 17.74], [33.9287, -118.06672, 8.33], [42.08811, -87.61342, 7.35], [41.63258, -87.91273, 7.38], [47.76498, -122.36416, 9.35], [40.3452, -73.91815, 6.63], [32.82137, -96.87444, 5.11], [40.44108, -74.12624, 9.26], [41.93735, -87.50437, 6.09], [25.71144, -80.34333, 13.35], [33.46109, -111.86603, 4.43], [40.56862, -74.18441, 3.12], [32.6568, -96.71559, 6.91], [47.40339, -122.37065, 6.36], [40.69006, -73.84911, 4.65], [33.42805, -112.5605, 3.81], [40.66576, -73.73677, 10.83], [33.53318, -112.21556, 5.21], [47.65274, -122.28641, 5.81], [39.52344, -105.24476, 1.33], [30.05844, -97.69881, 2.63], [40.76543, -73.95169, 10.53], [34.26142, -117.94227, 2.65], [33.03017, -96.56961, 12.99], [32.81145, -96.99314, 5.88], [25.9304, -80.20069, 9.08], [33.57917, -112.11414, 9.72], [39.75613, -104.73707, 5.61], [25.70939, -80.18032, 4.96], [40.84148, -73.93693, 13.81], [25.5133, -80.5852, 8.26], [40.05411, -105.19377, 2.99], [29.9616, -97.94971, 8.91], [40.5934, -74.28749, 9.36], [40.46037, -73.89707, 12.94], [25.7598, -80.10247, 11.93], [25.72503, -80.21131, 11.75], [26.08538, -80.10595, 9.61], [30.38074, -97.49884, 9.77], [33.24872, -112.03162, 2.72], [39.59212, -104.72022, 11.41], [47.6936, -122.31037, 3.27], [33.99676, -84.67021, 11.47], [40.59977, -73.93316, 13.27], [40.71846, -74.13467, 15.89], [40.87872, -74.15676, 11.34], [32.73686, -96.96707, 7.48], [33.22139, -96.82149, 3.29], [39.42241, -104.98676, 4.15], [40.85834, -74.01851, 7.57], [25.34924, -80.21129, 4.88], [33.56156, -84.09255, 1.33], [30.4076, -97.96462, 15.82], [40.53136, -74.04417, 10.01], [41.0783, -74.16531, 5.35], [33.78564, -84.04612, 10.01], [33.52721, -84.19625, 12.78], [40.81138, -74.02278, 6.78], [33.60159, -112.22314, 7.16], [39.49373, -104.83367, 6.27], [30.10773, -97.47911, 15.6], [47.48277, -122.21053, 12.54], [47.68339, -122.31316, 14.86], [32.77567, -97.01333, 10.73], [33.16128, -111.96334, 1.98], [33.99783, -118.0533, 8.67], [25.70764, -80.30463, 9.08], [33.64159, -84.49144, 2.97], [40.56633, -74.16909, 15.45], [40.9548, -74.17503, 8.46], [42.04813, -87.64307, 10.82], [40.78515, -74.11012, 9.09], [32.64141, -96.67207, 11.67], [34.34026, -118.28048, 9.14], [34.32992, -118.41612, 13.69], [32.6342, -96.91615, 10.54], [39.44054, -105.30194, 4.54], [40.89639, -73.96034, 15.62], [41.87803, -87.75429, 8.78], [41.4458, -87.71524, 4.97], [40.87377, -74.03404, 14.0], [40.81718, -74.02545, 14.86], [34.10379, -84.4638, 10.55], [34.04068, -118.13769, 11.61], [29.94942, -97.9284, 3.56], [32.5064, -96.75044, 6.32], [25.77293, -80.11889, 12.86], [30.21106, -97.82032, 2.4], [40.81907, -73.90247, 7.65], [41.72202, -87.91945, 7.16], [39.95935, -105.18237, 7.85], [30.45838, -97.70072, 17.2], [42.12689, -87.45215, 14.7], [42.02921, -87.57033, 14.31], [40.82582, -73.92478, 16.56], [34.08424, -118.38546, 9.12], [33.57222, -112.29292, 11.64], [32.72645, -96.70048, 1.64], [39.98855, -105.00952, 2.39], [34.17738, -118.10123, 9.45], [34.08007, -118.18168, 8.6], [33.10685, -112.0184, 2.77], [47.65914, -122.05803, 14.69], [47.51846, -122.05779, 15.98], [33.66447, -84.34728, 6.49], [33.40039, -111.9681, 9.27], [25.59074, -80.24307, 8.09], [40.498, -74.0074, 3.45], [47.58464, -122.46684, 4.89], [41.97431, -87.80833, 5.72], [41.78152, -87.79677, 13.96], [33.52099, -112.02418, 10.78], [41.9765, -87.86603, 9.08], [41.78091, -87.81028, 14.21], [33.96597, -84.62558, 8.32], [42.06934, -87.48578, 8.01], [33.29999, -111.86384, 4.91], [32.91591, -97.1616, 13.39], [25.64414, -80.4173, 9.69], [30.42716, -97.71109, 16.73], [42.2836, -87.61451, 6.91], [39.7097, -105.52347, 6.93], [33.59006, -84.30185, 9.74], [25.41891, -80.42566, 10.91], [33.97672, -118.38155, 8.06], [40.5904, -73.92844, 6.98], [33.38752, -111.77526, 9.81], [34.1563, -117.67275, 4.26], [32.81699, -97.13794, 3.33], [40.70767, -74.1243, 12.47], [47.33297, -122.43712, 7.32], [33.84564, -118.15342, 5.73], [33.46838, -84.52994, 2.65], [34.17007, -118.26589, 7.71], [42.20819, -87.42709, 9.45], [47.96602, -122.1382, 4.79], [39.99127, -104.85922, 3.29], [41.58094, -87.2243, 3.49], [33.53031, -111.9645, 10.98], [33.60218, -111.76111, 10.91], [25.32898, -80.04667, 9.4], [25.52377, -79.71318, 6.94], [40.5512, -73.93966, 2.56], [47.80885, -122.22995, 6.91], [30.62414, -97.55468, 11.76], [47.41287, -122.15506, 12.24], [33.70363, -118.12682, 5.84], [40.20695, -74.00432, 14.11], [41.96344, -87.63927, 2.03], [40.95333, -74.0138, 7.27], [30.00765, -97.51569, 2.65], [41.96158, -87.59414, 5.34], [25.88597, -80.31873, 3.18], [41.77204, -87.35847, 3.24], [33.37889, -111.88901, 11.65], [47.85809, -122.1649, 1.86], [30.32892, -97.61425, 9.68], [32.89605, -96.80002, 12.95], [47.65966, -122.70648, 2.14], [42.07792, -87.82448, 3.58], [39.908, -105.28956, 2.99], [40.89325, -73.94839, 16.53], [25.68765, -79.86565, 8.13], [30.61218, -97.81514, 4.94], [25.98152, -80.21173, 6.21], [47.50627, -122.27183, 10.31], [30.48673, -97.66628, 16.94], [47.70727, -122.46184, 5.53], [47.73897, -122.15856, 4.8], [41.05571, -74.30622, 7.77], [41.9376, -86.98712, 1.88], [33.60401, -112.31548, 3.13], [30.4664, -97.8522, 14.09], [40.69054, -73.99349, 5.62], [39.43265, -105.08732, 2.4], [30.27791, -97.63835, 12.15], [25.66655, -80.16419, 8.92], [33.87324, -118.43292, 5.43], [33.93859, -118.33799, 10.47], [33.2629, -112.09781, 8.26], [47.4224, -122.39641, 10.75], [41.87917, -87.59381, 6.15], [33.49391, -112.39306, 1.96], [47.45845, -122.0863, 11.46], [40.46281, -74.26905, 13.58], [40.8406, -73.96909, 15.25], [42.09994, -87.72786, 8.83], [30.55098, -97.67418, 15.77], [34.16947, -118.37415, 6.47], [33.73216, -84.81392, 12.69], [40.64187, -74.17884, 5.78], [33.43836, -112.15026, 11.76], [47.58473, -122.24044, 5.86], [40.54154, -74.12668, 7.08], [33.98605, -118.67588, 7.37], [34.30383, -118.11058, 12.31], [39.84617, -105.02245, 9.64], [34.15296, -118.13544, 6.39], [25.87306, -80.16667, 6.07], [40.73145, -74.26037, 7.79], [30.27024, -97.64185, 9.88], [33.8357, -84.44175, 9.54], [32.94398, -96.80375, 8.67], [33.50161, -112.01091, 10.39], [33.64436, -112.55631, 9.81], [33.29246, -112.12119, 3.38], [39.80465, -105.21953, 3.37], [39.75943, -104.75736, 7.38], [40.7938, -74.23906, 3.02], [30.01511, -97.55027, 8.45], [33.78481, -84.46012, 8.82], [40.47413, -73.94857, 14.38], [47.52907, -122.42756, 7.83], [34.16827, -118.45075, 3.69], [32.5101, -96.40829, 13.78], [30.43569, -97.26769, 11.93], [25.52885, -80.23935, 13.26], [39.873, -104.74369, 4.85], [26.14605, -80.08779, 13.35], [25.74734, -80.05296, 9.19], [33.76908, -118.23654, 14.41], [40.72168, -73.63721, 8.64], [34.16318, -118.06632, 6.09], [39.61801, -104.69591, 10.5], [33.88105, -84.24909, 5.03], [40.86693, -73.84788, 2.47], [33.88682, -84.54685, 11.86], [42.17233, -87.75924, 3.65], [47.2078, -122.2449, 2.9], [33.22863, -84.40784, 5.43], [33.99718, -117.97539, 10.58], [29.8926, -97.82858, 16.1], [41.8966, -87.82019, 9.2], [32.67279, -96.67451, 8.09], [47.49838, -121.73924, 3.31], [33.17021, -111.84987, 13.23], [39.81507, -104.76353, 1.69], [39.65812, -105.34164, 2.81], [47.90558, -121.9737, 7.26], [25.74869, -80.35828, 11.84], [47.35321, -122.3136, 1.84], [41.62246, -88.12621, 12.26], [33.92111, -118.32987, 14.62], [25.47754, -80.33986, 3.55], [25.79012, -80.38329, 4.45], [25.85144, -80.22085, 5.35], [39.62464, -104.91976, 7.8], [40.93757, -74.2339, 3.81], [32.12254, -97.06455, 7.03], [39.50103, -104.92811, 8.5], [30.16934, -97.82336, 10.84], [33.30999, -97.00413, 11.75], [40.63426, -73.83095, 13.87], [30.20859, -97.48624, 16.31], [33.95718, -84.84219, 4.7], [30.34798, -97.76249, 12.43], [40.79418, -73.63433, 10.3], [30.44993, -97.52994, 5.73], [47.63217, -122.18608, 6.36], [40.98703, -73.79728, 10.12], [39.35008, -104.73179, 6.36], [32.78611, -96.96448, 2.45], [33.36625, -112.18885, 12.11], [34.15609, -118.30435, 3.87], [34.25113, -118.24357, 14.14], [30.28951, -97.75909, 3.54], [41.75046, -87.04286, 8.17], [39.87329, -105.17091, 2.42], [39.70578, -105.2771, 1.35], [41.94563, -87.8806, 3.87], [33.86195, -84.60308, 9.13], [39.96636, -105.01616, 1.27], [33.78042, -84.05655, 4.83], [26.05051, -80.16909, 2.18], [33.33479, -112.04455, 13.03], [30.16543, -98.00554, 7.75], [32.80064, -96.69491, 12.37], [25.54187, -79.96806, 10.94], [32.80249, -97.10122, 12.94], [47.31533, -122.22755, 9.72], [34.25516, -118.62008, 8.74], [39.62573, -104.77619, 3.42], [25.33289, -80.15997, 2.1], [39.51981, -105.00837, 6.19], [30.23644, -97.93799, 13.88], [25.94826, -80.097, 8.22], [34.11934, -118.27022, 1.93], [33.79595, -84.29238, 9.83], [33.45305, -84.09103, 12.03], [33.53484, -84.17658, 7.61], [42.34195, -87.2036, 3.22], [32.95072, -97.08941, 8.27], [47.43646, -122.24037, 8.23], [39.66445, -104.52526, 2.42], [33.39785, -84.70016, 4.12], [33.49211, -112.03904, 10.26], [34.05199, -118.17987, 8.79], [34.45407, -117.75071, 13.87], [25.64673, -79.94493, 5.44], [30.68542, -98.1489, 8.5], [30.72186, -97.55794, 16.57], [33.6918, -84.41131, 8.83], [33.78909, -84.56081, 3.05], [33.8503, -84.16262, 3.94], [39.89237, -105.40683, 11.65], [47.41518, -122.36715, 6.36], [33.79226, -112.25197, 10.53], [32.96451, -96.73807, 2.17], [33.57832, -111.75652, 8.44], [40.82136, -73.57853, 15.61], [33.25228, -96.99681, 15.99], [40.97497, -74.15796, 7.77], [32.45263, -96.91112, 9.28], [41.81223, -87.45375, 7.79], [40.72283, -74.17526, 6.49], [33.91933, -118.29415, 5.02], [25.57723, -80.2892, 5.56], [33.61401, -84.45377, 12.34], [41.86291, -87.25905, 10.16], [40.39487, -73.92084, 3.84], [47.16509, -122.29728, 10.84], [33.67203, -118.2973, 12.54], [34.06856, -118.44541, 4.62], [39.97704, -104.97637, 7.87], [26.01048, -80.34295, 8.11], [33.99489, -84.37173, 12.74], [33.7406, -118.24431, 14.19], [39.81042, -104.93394, 3.27], [47.60716, -122.14291, 2.74], [33.60562, -84.35196, 4.81], [33.22521, -112.39519, 2.58], [33.58704, -84.23142, 9.52], [33.23665, -112.06981, 8.53], [33.80408, -112.3454, 12.76], [25.69897, -80.18053, 13.06], [47.56233, -122.3501, 6.13], [32.49462, -96.97374, 7.34], [33.37149, -111.82457, 12.1], [47.44507, -122.03757, 15.83], [32.90874, -112.0727, 6.91], [33.26546, -111.7816, 6.4], [42.03706, -87.60042, 8.12], [41.69663, -87.69348, 9.41], [33.98841, -84.2476, 9.64], [33.42796, -111.87569, 3.34], [33.71138, -84.30327, 4.91], [41.88662, -87.72265, 7.32], [47.41719, -122.39906, 6.7], [33.16262, -112.27043, 1.56], [33.68591, -84.33547, 11.89], [32.67033, -96.85327, 3.6], [30.25704, -97.62841, 6.27], [30.19037, -97.73208, 5.79], [40.60032, -74.07334, 6.36], [33.61255, -84.14802, 5.16], [41.54232, -87.4727, 9.52], [30.06158, -97.30184, 6.89], [33.91282, -84.42241, 7.04], [25.79544, -80.36405, 11.3], [42.07445, -87.46097, 8.87], [47.92778, -122.27574, 4.62], [30.30701, -97.80606, 14.68], [40.81896, -73.86967, 4.06], [33.76906, -84.46605, 6.91], [33.30706, -84.48716, 6.19], [34.09778, -118.42265, 8.75], [33.56679, -111.97416, 3.5], [26.31141, -80.03244, 6.44], [42.08731, -87.67536, 4.99], [47.60495, -122.58552, 4.78], [41.61332, -87.41257, 8.26], [42.10963, -87.63331, 13.93], [33.80446, -111.75324, 5.33], [40.76186, -74.2371, 3.19], [40.63909, -73.84659, 3.46], [41.70014, -87.87103, 14.78], [32.52786, -96.82542, 7.74], [40.73319, -73.7975, 11.5], [33.49084, -84.19049, 6.56], [33.51076, -84.18912, 10.1], [33.13297, -112.23747, 6.01], [32.62949, -96.75888, 9.2], [41.65453, -87.78735, 6.2], [40.43859, -74.24654, 6.25], [25.50799, -80.3503, 4.41], [33.5756, -111.78927, 6.67], [39.55299, -105.085, 7.0], [39.5217, -105.06846, 4.6], [40.41693, -74.27317, 9.11], [32.9853, -97.27266, 8.73], [40.37972, -73.80643, 2.96], [34.09014, -118.37535, 4.54], [30.3787, -97.54743, 14.21], [47.34979, -122.34769, 9.42], [41.55536, -87.71781, 7.46], [32.87278, -96.80597, 12.42], [30.30616, -97.77624, 15.77], [32.85697, -111.83118, 4.39], [25.61172, -80.55865, 6.79], [25.84724, -80.08557, 2.15], [41.61594, -87.68431, 14.72], [30.23141, -97.58704, 17.76], [33.66934, -111.81935, 2.15], [30.3399, -97.81726, 5.84], [42.04029, -87.92828, 8.11], [25.57063, -80.39786, 2.35], [33.17719, -111.87917, 12.45], [40.87946, -74.05476, 13.54], [33.42353, -112.28992, 5.91], [33.50701, -112.26316, 11.79], [40.66637, -73.62707, 10.54], [25.97147, -80.47194, 11.0], [34.33377, -118.03498, 3.18], [39.73314, -104.98735, 3.39], [39.86515, -105.10439, 10.67], [33.36433, -112.19536, 12.79], [40.00564, -104.90038, 9.36], [33.57545, -84.64854, 6.88], [39.53862, -105.12443, 1.29], [42.12381, -88.17353, 3.28], [33.46141, -111.98423, 2.7], [41.95964, -87.70386, 11.67], [39.55061, -105.22361, 7.28], [25.63341, -80.36428, 9.31], [39.98242, -105.12348, 3.55], [33.51535, -111.99099, 5.83], [33.70672, -84.28912, 2.29], [47.35258, -122.5195, 15.15], [34.21915, -118.47942, 8.49], [47.68499, -122.1452, 12.89], [32.68223, -96.79686, 10.15], [47.63385, -122.35006, 6.16], [33.91628, -84.58892, 9.29], [41.03912, -74.09685, 2.73], [30.36663, -97.29802, 8.25], [30.10702, -97.91046, 13.17], [33.29229, -112.26195, 2.45], [33.31554, -112.07957, 8.16], [33.45936, -84.56544, 8.82], [30.16744, -98.04694, 2.74], [33.53838, -112.11529, 2.09], [39.96948, -104.77601, 2.97], [41.53404, -87.68036, 3.75], [39.73943, -105.39666, 2.48], [33.94215, -118.05767, 5.05], [25.59707, -80.3582, 2.1], [25.81837, -80.08858, 12.67], [33.48226, -111.8337, 12.27], [32.96238, -96.74579, 4.18], [33.63124, -118.38445, 7.16], [41.88486, -87.18504, 12.65], [25.59531, -80.02071, 3.66], [48.10307, -122.38784, 8.3], [30.29541, -97.91065, 9.2], [41.95858, -87.38465, 9.91], [40.34839, -73.60646, 13.57], [47.61987, -122.47966, 7.5], [32.50532, -96.87338, 1.74], [42.17269, -87.62731, 11.32], [33.60875, -111.52108, 13.51], [39.71891, -105.07583, 10.89], [47.24673, -122.10913, 12.37], [25.84834, -80.1295, 2.34], [26.03247, -80.07757, 5.08], [42.05864, -87.71955, 5.9], [40.69916, -73.92195, 13.63], [25.83321, -80.13022, 5.36], [32.94605, -112.18572, 5.28], [30.32227, -97.80964, 6.73], [26.12811, -80.09467, 2.55], [32.97697, -96.83963, 5.9], [39.93973, -104.95049, 9.28], [32.85678, -96.74801, 3.35], [34.32536, -118.73812, 12.62], [41.69641, -88.06382, 9.41], [33.52233, -112.06003, 6.99], [40.06476, -104.77819, 2.52], [41.14141, -73.85791, 12.78], [41.00806, -73.94415, 4.99], [39.70602, -104.7753, 7.83], [25.76443, -80.0228, 8.34], [34.21745, -118.13707, 10.18], [47.61343, -121.68934, 1.88], [33.78758, -84.57488, 6.97], [25.5617, -80.19298, 5.42]],
+                {
+  "minOpacity": 0.35,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 18,
+}
+            );
+        
+    
+            heat_map_d98a5f75da92510a4c70b1ca4c04271e.addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var marker_55069479441267e7211e3ceb5234c682 = L.marker(
+                [34.05, -118.24],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_219eca82d58cf359c8c4259cba6f640d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e2446611e0c54ea5c82c3ca95974e259 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c12e3d3bb4085bfb583d88f0f215d614 = $(`<div id="html_c12e3d3bb4085bfb583d88f0f215d614" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S001<br>City: Los Angeles</div>`)[0];
+                popup_e2446611e0c54ea5c82c3ca95974e259.setContent(html_c12e3d3bb4085bfb583d88f0f215d614);
+            
+        
+
+        marker_55069479441267e7211e3ceb5234c682.bindPopup(popup_e2446611e0c54ea5c82c3ca95974e259)
+        ;
+
+        
+    
+    
+            marker_55069479441267e7211e3ceb5234c682.bindTooltip(
+                `<div>
+                     Existing Store: Los Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_55069479441267e7211e3ceb5234c682.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_55069479441267e7211e3ceb5234c682.setIcon(icon_219eca82d58cf359c8c4259cba6f640d);
+            
+    
+            var marker_bdd6c42a61054e3b90a39fa310fbaa1f = L.marker(
+                [33.45, -112.07],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_da9f12d50afa8e6eac470d7a853e71b8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ac90498d614a01d895b22414356c24f6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49faf941ece7aa48bf2d9293e22e35ce = $(`<div id="html_49faf941ece7aa48bf2d9293e22e35ce" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S002<br>City: Phoenix</div>`)[0];
+                popup_ac90498d614a01d895b22414356c24f6.setContent(html_49faf941ece7aa48bf2d9293e22e35ce);
+            
+        
+
+        marker_bdd6c42a61054e3b90a39fa310fbaa1f.bindPopup(popup_ac90498d614a01d895b22414356c24f6)
+        ;
+
+        
+    
+    
+            marker_bdd6c42a61054e3b90a39fa310fbaa1f.bindTooltip(
+                `<div>
+                     Existing Store: Phoenix
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bdd6c42a61054e3b90a39fa310fbaa1f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bdd6c42a61054e3b90a39fa310fbaa1f.setIcon(icon_da9f12d50afa8e6eac470d7a853e71b8);
+            
+    
+            var marker_58271433a4ee1ad8ccce60db2d29d135 = L.marker(
+                [32.78, -96.8],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_8ff47918f30665bc5887151b3d25b7b0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b59220ecd00b1fd4c60f805d1d949517 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cdcbf80d9a699ea0218f413b17ec0838 = $(`<div id="html_cdcbf80d9a699ea0218f413b17ec0838" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S003<br>City: Dallas</div>`)[0];
+                popup_b59220ecd00b1fd4c60f805d1d949517.setContent(html_cdcbf80d9a699ea0218f413b17ec0838);
+            
+        
+
+        marker_58271433a4ee1ad8ccce60db2d29d135.bindPopup(popup_b59220ecd00b1fd4c60f805d1d949517)
+        ;
+
+        
+    
+    
+            marker_58271433a4ee1ad8ccce60db2d29d135.bindTooltip(
+                `<div>
+                     Existing Store: Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_58271433a4ee1ad8ccce60db2d29d135.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_58271433a4ee1ad8ccce60db2d29d135.setIcon(icon_8ff47918f30665bc5887151b3d25b7b0);
+            
+    
+            var marker_4a1a37b1698786a239ab53b295439ccf = L.marker(
+                [41.88, -87.63],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_b4194c60d22434b9ffe24935cd92a308 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e10cb6a63d546309cd4dff460dd6363a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0527c1419f6bc406abc00662fe15e397 = $(`<div id="html_0527c1419f6bc406abc00662fe15e397" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S004<br>City: Chicago</div>`)[0];
+                popup_e10cb6a63d546309cd4dff460dd6363a.setContent(html_0527c1419f6bc406abc00662fe15e397);
+            
+        
+
+        marker_4a1a37b1698786a239ab53b295439ccf.bindPopup(popup_e10cb6a63d546309cd4dff460dd6363a)
+        ;
+
+        
+    
+    
+            marker_4a1a37b1698786a239ab53b295439ccf.bindTooltip(
+                `<div>
+                     Existing Store: Chicago
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4a1a37b1698786a239ab53b295439ccf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4a1a37b1698786a239ab53b295439ccf.setIcon(icon_b4194c60d22434b9ffe24935cd92a308);
+            
+    
+            var marker_2fcbf7a9f283c959e9ce9c7709eeae0a = L.marker(
+                [40.71, -74.0],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_6761e66b9488cecf933e72b6e2eb27a3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95e92ef886d19aa9ef6dbdd0f1a82ec6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_134d74d0a90d97460536a55251bdfc89 = $(`<div id="html_134d74d0a90d97460536a55251bdfc89" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S005<br>City: New York</div>`)[0];
+                popup_95e92ef886d19aa9ef6dbdd0f1a82ec6.setContent(html_134d74d0a90d97460536a55251bdfc89);
+            
+        
+
+        marker_2fcbf7a9f283c959e9ce9c7709eeae0a.bindPopup(popup_95e92ef886d19aa9ef6dbdd0f1a82ec6)
+        ;
+
+        
+    
+    
+            marker_2fcbf7a9f283c959e9ce9c7709eeae0a.bindTooltip(
+                `<div>
+                     Existing Store: New York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2fcbf7a9f283c959e9ce9c7709eeae0a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2fcbf7a9f283c959e9ce9c7709eeae0a.setIcon(icon_6761e66b9488cecf933e72b6e2eb27a3);
+            
+    
+            var marker_6233a38d9fd9185ac5a8b6765f6d5a8c = L.marker(
+                [25.76, -80.19],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_eec23a82d90d3efc1f50db366e0fecd3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b0fcb71c68ae8d600fda7b9ad8d02158 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9dc085f17ab95dc1aec144b05a97f746 = $(`<div id="html_9dc085f17ab95dc1aec144b05a97f746" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S006<br>City: Miami</div>`)[0];
+                popup_b0fcb71c68ae8d600fda7b9ad8d02158.setContent(html_9dc085f17ab95dc1aec144b05a97f746);
+            
+        
+
+        marker_6233a38d9fd9185ac5a8b6765f6d5a8c.bindPopup(popup_b0fcb71c68ae8d600fda7b9ad8d02158)
+        ;
+
+        
+    
+    
+            marker_6233a38d9fd9185ac5a8b6765f6d5a8c.bindTooltip(
+                `<div>
+                     Existing Store: Miami
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6233a38d9fd9185ac5a8b6765f6d5a8c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6233a38d9fd9185ac5a8b6765f6d5a8c.setIcon(icon_eec23a82d90d3efc1f50db366e0fecd3);
+            
+    
+            var marker_ddb4f61ea90ac1299642f5bd315d0169 = L.marker(
+                [33.75, -84.39],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_92452ee9cd5479b7e3d10cae1a1df05c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c4b89d968d9aa8634e8a16df41251ad9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_60ae7248f629ef1c11424015dea55662 = $(`<div id="html_60ae7248f629ef1c11424015dea55662" style="width: 100.0%; height: 100.0%;">Existing Store<br>ID: S007<br>City: Atlanta</div>`)[0];
+                popup_c4b89d968d9aa8634e8a16df41251ad9.setContent(html_60ae7248f629ef1c11424015dea55662);
+            
+        
+
+        marker_ddb4f61ea90ac1299642f5bd315d0169.bindPopup(popup_c4b89d968d9aa8634e8a16df41251ad9)
+        ;
+
+        
+    
+    
+            marker_ddb4f61ea90ac1299642f5bd315d0169.bindTooltip(
+                `<div>
+                     Existing Store: Atlanta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ddb4f61ea90ac1299642f5bd315d0169.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ddb4f61ea90ac1299642f5bd315d0169.setIcon(icon_92452ee9cd5479b7e3d10cae1a1df05c);
+            
+    
+            var marker_9ecb5badcd2521c81bdb65f53a890d8b = L.marker(
+                [30.288334464285715, -97.74103303571428],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_c47312be8dbe5eff9ed4659d3825e5c0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2b918127e45209a36d04f54eaff62cc0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e85c90c6eb9ba307cee299d68c4124af = $(`<div id="html_e85c90c6eb9ba307cee299d68c4124af" style="width: 100.0%; height: 100.0%;"><b>Expansion Recommendation: Austin</b><br>Customers: 56<br>Total Sales: $30,641.15<br>Total Demand: 591.23<br>Priority: High Priority</div>`)[0];
+                popup_2b918127e45209a36d04f54eaff62cc0.setContent(html_e85c90c6eb9ba307cee299d68c4124af);
+            
+        
+
+        marker_9ecb5badcd2521c81bdb65f53a890d8b.bindPopup(popup_2b918127e45209a36d04f54eaff62cc0)
+        ;
+
+        
+    
+    
+            marker_9ecb5badcd2521c81bdb65f53a890d8b.bindTooltip(
+                `<div>
+                     Recommended Location: Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9ecb5badcd2521c81bdb65f53a890d8b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9ecb5badcd2521c81bdb65f53a890d8b.setIcon(icon_c47312be8dbe5eff9ed4659d3825e5c0);
+            
+    
+            var marker_0db657dc0ab1b695164c14e8cb13f6ed = L.marker(
+                [47.591734576271186, -122.2885113559322],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_806b06bd998f1b292676d73d5eb875a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ca0db8909993a81bc7964ab893a5bb62 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_61defdf93190b1e54daa2d3c3737bf1d = $(`<div id="html_61defdf93190b1e54daa2d3c3737bf1d" style="width: 100.0%; height: 100.0%;"><b>Expansion Recommendation: Seattle</b><br>Customers: 59<br>Total Sales: $25,828.10<br>Total Demand: 457.07<br>Priority: Medium Priority</div>`)[0];
+                popup_ca0db8909993a81bc7964ab893a5bb62.setContent(html_61defdf93190b1e54daa2d3c3737bf1d);
+            
+        
+
+        marker_0db657dc0ab1b695164c14e8cb13f6ed.bindPopup(popup_ca0db8909993a81bc7964ab893a5bb62)
+        ;
+
+        
+    
+    
+            marker_0db657dc0ab1b695164c14e8cb13f6ed.bindTooltip(
+                `<div>
+                     Recommended Location: Seattle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0db657dc0ab1b695164c14e8cb13f6ed.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0db657dc0ab1b695164c14e8cb13f6ed.setIcon(icon_806b06bd998f1b292676d73d5eb875a2);
+            
+    
+            var marker_dca989197ff54b6c4ebb76a5a42ef017 = L.marker(
+                [39.72912169811321, -105.01103849056604],
+                {
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+        
+    
+            var icon_051c22668b4bca344ac7d2b955f87a4b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1e1ca145c6f0a329574a35cb33ae225f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_97ed9f94f537ee29154ad9a3195de074 = $(`<div id="html_97ed9f94f537ee29154ad9a3195de074" style="width: 100.0%; height: 100.0%;"><b>Expansion Recommendation: Denver</b><br>Customers: 53<br>Total Sales: $17,124.61<br>Total Demand: 284.63<br>Priority: Medium Priority</div>`)[0];
+                popup_1e1ca145c6f0a329574a35cb33ae225f.setContent(html_97ed9f94f537ee29154ad9a3195de074);
+            
+        
+
+        marker_dca989197ff54b6c4ebb76a5a42ef017.bindPopup(popup_1e1ca145c6f0a329574a35cb33ae225f)
+        ;
+
+        
+    
+    
+            marker_dca989197ff54b6c4ebb76a5a42ef017.bindTooltip(
+                `<div>
+                     Recommended Location: Denver
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_dca989197ff54b6c4ebb76a5a42ef017.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dca989197ff54b6c4ebb76a5a42ef017.setIcon(icon_051c22668b4bca344ac7d2b955f87a4b);
+            
+    
+            var layer_control_ff02840a904b8d8db9f4350c35268cd3_layers = {
+                base_layers : {
+                    "Street Map" : tile_layer_51a08138ea68ec69ea371ec4fb026df1,
+                },
+                overlays :  {
+                    "Customer Demand" : heat_map_d98a5f75da92510a4c70b1ca4c04271e,
+                },
+            };
+            let layer_control_ff02840a904b8d8db9f4350c35268cd3 = L.control.layers(
+                layer_control_ff02840a904b8d8db9f4350c35268cd3_layers.base_layers,
+                layer_control_ff02840a904b8d8db9f4350c35268cd3_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_fa41704e1372a0804434495d422e743d);
+
+        
+</script>
+</html>
